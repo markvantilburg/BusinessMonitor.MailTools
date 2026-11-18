@@ -1,5 +1,4 @@
 ﻿using BusinessMonitor.MailTools.Dmarc;
-using BusinessMonitor.MailTools.Dns;
 using BusinessMonitor.MailTools.Exceptions;
 using BusinessMonitor.MailTools.Test.Dns;
 using NUnit.Framework;
@@ -444,7 +443,7 @@ namespace BusinessMonitor.MailTools.Test
         [Test]
         public void TestLookups()
         {
-            var resolver = new DnsResolver(IPAddress.Parse("1.1.1.1")); // Cloudflare DNS
+            var resolver = new BusinessMonitor.MailTools.Dns.DnsResolver(IPAddress.Parse("1.1.1.1")); // Cloudflare DNS
             var check = new DmarcCheck(resolver);
 
             var businessmonitor = check.GetDmarcRecord("businessmonitor.nl");

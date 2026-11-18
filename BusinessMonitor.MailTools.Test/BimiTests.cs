@@ -1,5 +1,4 @@
 ﻿using BusinessMonitor.MailTools.Bimi;
-using BusinessMonitor.MailTools.Dns;
 using BusinessMonitor.MailTools.Exceptions;
 using BusinessMonitor.MailTools.Test.Dns;
 using NUnit.Framework;
@@ -363,7 +362,7 @@ namespace BusinessMonitor.MailTools.Test
         [Test]
         public void TestLookups()
         {
-            var resolver = new DnsResolver(IPAddress.Parse("1.1.1.1")); // Cloudflare DNS
+            var resolver = new BusinessMonitor.MailTools.Dns.DnsResolver(IPAddress.Parse("1.1.1.1")); // Cloudflare DNS
             var check = new BimiCheck(resolver);
 
             var linkedin = check.GetBimiRecord("linkedin.com");

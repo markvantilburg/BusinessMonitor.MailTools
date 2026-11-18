@@ -1,5 +1,4 @@
-﻿using BusinessMonitor.MailTools.Dns;
-using NUnit.Framework;
+﻿using NUnit.Framework;
 using System.Linq;
 using System.Net;
 
@@ -12,7 +11,7 @@ namespace BusinessMonitor.MailTools.Test
         {
             var address = IPAddress.Parse("1.1.1.1"); // Cloudflare DNS
 
-            var resolver = new DnsResolver(address);
+            var resolver = new BusinessMonitor.MailTools.Dns.DnsResolver(address);
             var records = resolver.GetTextRecords("businessmonitor.nl");
 
             Assert.That(records.Length, Is.GreaterThan(0));
@@ -24,7 +23,7 @@ namespace BusinessMonitor.MailTools.Test
         {
             var address = IPAddress.Parse("1.1.1.1"); // Cloudflare DNS
 
-            var resolver = new DnsResolver(address);
+            var resolver = new BusinessMonitor.MailTools.Dns.DnsResolver(address);
             var records = resolver.GetAddressRecords("one.one.one.one");
 
             Assert.That(records.Length, Is.GreaterThan(0));
@@ -36,7 +35,7 @@ namespace BusinessMonitor.MailTools.Test
         {
             var address = IPAddress.Parse("1.1.1.1"); // Cloudflare DNS
 
-            var resolver = new DnsResolver(address);
+            var resolver = new BusinessMonitor.MailTools.Dns.DnsResolver(address);
             var records = resolver.GetMailRecords("businessmonitor.nl");
 
             Assert.That(records.Length, Is.GreaterThan(0));
