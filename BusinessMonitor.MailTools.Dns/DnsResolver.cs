@@ -33,13 +33,18 @@ namespace BusinessMonitor.MailTools.Dns
 
         public IPAddress[] GetAddressRecords(string domain)
         {
-            // A for now, Bdev.Net.Dns does not seem to support AAAA
+            // Both A and AAAA, with A records only an IPv6-only host appears to have no addresses
             var response = Resolver.Lookup(domain, DnsType.A, _address);
             var records = response.Answers
                 .Where(record => record.Type == DnsType.A)
                 .Select(record => (record.Record as ANameRecord).IPAddress);
 
-            return records.ToArray();
+            var response6 = Resolver.Lookup(domain, DnsType.AAAA, _address);
+            var records6 = response6.Answers
+                .Where(record => record.Type == DnsType.AAAA)
+                .Select(record => (record.Record as AAAARecord).IPAddress);
+
+            return records.Concat(records6).ToArray();
         }
 
         public string[] GetMailRecords(string domain)
